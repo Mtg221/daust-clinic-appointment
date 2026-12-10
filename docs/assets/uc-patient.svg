@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Use-case diagram: Clinic Appointment: Patient Services">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .boundary { fill: #f8fafc; stroke: #1e293b; stroke-width: 2; rx: 8; }
+      .boundary-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .usecase { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
+      .usecase-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 500; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .actor-stroke { fill: none; stroke: #0f172a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .actor-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .assoc { stroke: #334155; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="640" height="360" />
+
+  <!-- System Boundary -->
+  <rect class="boundary" x="210" y="24" width="400" height="312" rx="8" />
+  <text class="boundary-title" x="410" y="52">Clinic Appointment: Patient Services</text>
+
+  <!-- Actor: Patient -->
+  <g transform="translate(88, 138)">
+    <circle class="actor-stroke" cx="0" cy="0" r="14" />
+    <line class="actor-stroke" x1="0" y1="14" x2="0" y2="54" />
+    <line class="actor-stroke" x1="-22" y1="28" x2="22" y2="28" />
+    <line class="actor-stroke" x1="0" y1="54" x2="-18" y2="82" />
+    <line class="actor-stroke" x1="0" y1="54" x2="18" y2="82" />
+    <text class="actor-label" x="0" y="106">Patient</text>
+  </g>
+
+  <!-- Association Lines -->
+  <line class="assoc" x1="114" y1="168" x2="282" y2="112" />
+  <line class="assoc" x1="114" y1="184" x2="282" y2="196" />
+  <line class="assoc" x1="114" y1="200" x2="282" y2="280" />
+
+  <!-- Use Cases -->
+  <ellipse class="usecase" cx="410" cy="112" rx="128" ry="28" />
+  <text class="usecase-text" x="410" y="112">Search appointments</text>
+
+  <ellipse class="usecase" cx="410" cy="196" rx="128" ry="28" />
+  <text class="usecase-text" x="410" y="196">View my appointments</text>
+
+  <ellipse class="usecase" cx="410" cy="280" rx="128" ry="28" />
+  <text class="usecase-text" x="410" y="280">Cancel appointment</text>
+</svg>

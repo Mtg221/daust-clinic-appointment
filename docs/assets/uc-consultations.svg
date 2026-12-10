@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Use-case diagram: Clinic Appointment: Consultations and Billing">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .boundary { fill: #f8fafc; stroke: #1e293b; stroke-width: 2; rx: 8; }
+      .boundary-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .usecase { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
+      .usecase-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 500; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .actor-stroke { fill: none; stroke: #0f172a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .actor-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .assoc { stroke: #334155; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="640" height="320" />
+
+  <!-- System Boundary -->
+  <rect class="boundary" x="210" y="24" width="400" height="272" rx="8" />
+  <text class="boundary-title" x="410" y="52">Clinic Appointment: Consultations &amp; Billing</text>
+
+  <!-- Actor: Doctor -->
+  <g transform="translate(88, 66)">
+    <circle class="actor-stroke" cx="0" cy="0" r="13" />
+    <line class="actor-stroke" x1="0" y1="13" x2="0" y2="48" />
+    <line class="actor-stroke" x1="-20" y1="25" x2="20" y2="25" />
+    <line class="actor-stroke" x1="0" y1="48" x2="-16" y2="72" />
+    <line class="actor-stroke" x1="0" y1="48" x2="16" y2="72" />
+    <text class="actor-label" x="0" y="94">Doctor</text>
+  </g>
+
+  <!-- Actor: Receptionist -->
+  <g transform="translate(88, 196)">
+    <circle class="actor-stroke" cx="0" cy="0" r="13" />
+    <line class="actor-stroke" x1="0" y1="13" x2="0" y2="48" />
+    <line class="actor-stroke" x1="-20" y1="25" x2="20" y2="25" />
+    <line class="actor-stroke" x1="0" y1="48" x2="-16" y2="72" />
+    <line class="actor-stroke" x1="0" y1="48" x2="16" y2="72" />
+    <text class="actor-label" x="0" y="94">Receptionist</text>
+  </g>
+
+  <!-- Association Lines -->
+  <line class="assoc" x1="112" y1="100" x2="282" y2="112" />
+  <line class="assoc" x1="112" y1="226" x2="282" y2="226" />
+
+  <!-- Use Cases -->
+  <ellipse class="usecase" cx="410" cy="112" rx="128" ry="30" />
+  <text class="usecase-text" x="410" y="112">Complete consultation</text>
+
+  <ellipse class="usecase" cx="410" cy="226" rx="128" ry="30" />
+  <text class="usecase-text" x="410" y="226">Pay clinic invoice</text>
+</svg>
