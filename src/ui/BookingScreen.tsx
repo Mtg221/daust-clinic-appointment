@@ -6,6 +6,17 @@ import { EmergencyVisit } from "../domain/EmergencyVisit";
 import { GeneralConsultation } from "../domain/GeneralConsultation";
 import { SpecialistConsultation } from "../domain/SpecialistConsultation";
 import type { AppointmentFactory } from "../services/ClinicService";
+import {
+  AlertTriangleIcon,
+  CalendarIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  DoctorAvatar,
+  HeartPulseIcon,
+  StethoscopeIcon,
+  UserPlusIcon,
+  XCircleIcon,
+} from "./icons";
 
 interface BookingScreenProps {
   onChange: () => void;
@@ -17,6 +28,13 @@ interface Feedback {
   ok: boolean;
   message: string;
 }
+
+const SUGGESTED_SLOTS = [
+  "2026-12-16 09:00",
+  "2026-12-16 10:30",
+  "2026-12-16 14:00",
+  "2026-12-17 09:30",
+];
 
 export function BookingScreen({ onChange }: BookingScreenProps) {
   const doctors = clinic.getDoctors();
@@ -59,7 +77,8 @@ export function BookingScreen({ onChange }: BookingScreenProps) {
     } else {
       setRegisterFeedback({
         ok: false,
-        message: "Doctor ID, name, and specialty are required, and ID must be unique",
+        message:
+          "Doctor ID, name, and specialty are required, and ID must be unique",
       });
     }
   }
@@ -106,19 +125,36 @@ export function BookingScreen({ onChange }: BookingScreenProps) {
     <div className="screen-grid">
       <section className="card">
         <div className="card-header">
-          <h2>Register Doctor</h2>
-          <span className="pill">Receptionist</span>
+          <div className="card-title-group">
+            <span className="card-icon">
+              <UserPlusIcon />
+            </span>
+            <h2>Register Doctor</h2>
+          </div>
+          <span className="actor-pill">Receptionist</span>
         </div>
+
         <form onSubmit={handleRegisterDoctor} className="form-stack">
-          <label className="field">
-            <span>Doctor ID</span>
-            <input
-              type="text"
-              value={doctorId}
-              onChange={(e) => setDoctorId(e.target.value)}
-              placeholder="e.g. D4"
-            />
-          </label>
+          <div className="field-row-2">
+            <label className="field">
+              <span>Doctor ID</span>
+              <input
+                type="text"
+                value={doctorId}
+                onChange={(e) => setDoctorId(e.target.value)}
+                placeholder="e.g. D4"
+              />
+            </label>
+            <label className="field">
+              <span>Specialty</span>
+              <input
+                type="text"
+                value={specialty}
+                onChange={(e) => setSpecialty(e.target.value)}
+                placeholder="e.g. Pediatrics"
+              />
+            </label>
+          </div>
           <label className="field">
             <span>Full Name</span>
             <input
@@ -128,51 +164,80 @@ export function BookingScreen({ onChange }: BookingScreenProps) {
               placeholder="e.g. Dr. Ousmane Diop"
             />
           </label>
-          <label className="field">
-            <span>Specialty</span>
-            <input
-              type="text"
-              value={specialty}
-              onChange={(e) => setSpecialty(e.target.value)}
-              placeholder="e.g. Pediatrics"
-            />
-          </label>
           <button type="submit" className="btn-primary">
+            <UserPlusIcon className="icon-sm" />
             Register Doctor
           </button>
         </form>
 
         {registerFeedback && (
           <div
+            role="status"
+            aria-live="polite"
             className={
-              registerFeedback.ok ? "banner banner-success" : "banner banner-error"
+              registerFeedback.ok
+                ? "banner banner-success"
+                : "banner banner-error"
             }
           >
-            {registerFeedback.message}
+            {registerFeedback.ok ? <CheckCircleIcon /> : <XCircleIcon />}
+            <span>{registerFeedback.message}</span>
           </div>
         )}
 
         <div className="sublist">
-          <h3>Registered Doctors ({doctors.length})</h3>
+          <div className="sublist-head">
+            <h3>Medical Team ({doctors.length})</h3>
+            <span className="sublist-hint">Click a doctor or slot to fill</span>
+          </div>
           <ul className="item-list">
             {doctors.map((doctor) => {
               const bookedSlots = doctor.getBookedSlots();
+              const isSelected = doctor.getId() === selectedDoctorId;
               return (
-                <li key={doctor.getId()} className="list-item">
+                <li
+                  key={doctor.getId()}
+                  className={
+                    isSelected
+                      ? "list-item selectable-row is-selected"
+                      : "list-item selectable-row"
+                  }
+                  onClick={() => setSelectedDoctorId(doctor.getId())}
+                >
                   <div className="list-item-main">
-                    <strong>
-                      [{doctor.getId()}] {doctor.getName()}
-                    </strong>
-                    <span className="muted">{doctor.getSpecialty()}</span>
+                    <div className="person-cell">
+                      <DoctorAvatar
+                        doctorId={doctor.getId()}
+                        name={doctor.getName()}
+                        size="md"
+                      />
+                      <div className="person-text">
+                        <strong>
+                          [{doctor.getId()}] {doctor.getName()}
+                        </strong>
+                        <span className="muted">{doctor.getSpecialty()}</span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="slots-row">
+                  <div className="chip-row">
                     {bookedSlots.length === 0 ? (
-                      <span className="muted">No booked slots</span>
+                      <span className="muted">No booked slots yet</span>
                     ) : (
                       bookedSlots.map((bookedSlot) => (
-                        <span key={bookedSlot} className="slot-chip">
+                        <button
+                          key={bookedSlot}
+                          type="button"
+                          className="slot-chip"
+                          title="Click to test this slot in the booking form"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedDoctorId(doctor.getId());
+                            setSlot(bookedSlot);
+                          }}
+                        >
+                          <ClockIcon className="icon-sm" />
                           {bookedSlot}
-                        </span>
+                        </button>
                       ))
                     )}
                   </div>
@@ -185,9 +250,15 @@ export function BookingScreen({ onChange }: BookingScreenProps) {
 
       <section className="card">
         <div className="card-header">
-          <h2>Book Appointment</h2>
-          <span className="pill">Receptionist</span>
+          <div className="card-title-group">
+            <span className="card-icon">
+              <CalendarIcon />
+            </span>
+            <h2>Book Appointment</h2>
+          </div>
+          <span className="actor-pill">Receptionist</span>
         </div>
+
         <form onSubmit={handleBookAppointment} className="form-stack">
           <label className="field">
             <span>Patient</span>
@@ -198,7 +269,7 @@ export function BookingScreen({ onChange }: BookingScreenProps) {
               {patients.map((patient) => (
                 <option key={patient.getId()} value={patient.getId()}>
                   [{patient.getId()}] {patient.describe()} — Balance:{" "}
-                  {patient.getUnpaidBalance()} FCFA
+                  {patient.getUnpaidBalance().toLocaleString()} FCFA
                 </option>
               ))}
             </select>
@@ -218,25 +289,64 @@ export function BookingScreen({ onChange }: BookingScreenProps) {
             </select>
           </label>
 
-          <label className="field">
+          <div className="field">
             <span>Appointment Type</span>
-            <select
-              value={appointmentKind}
-              onChange={(e) =>
-                setAppointmentKind(e.target.value as AppointmentKind)
-              }
-            >
-              <option value="general">
-                General Consultation (30 min — 10,000 FCFA)
-              </option>
-              <option value="specialist">
-                Specialist Consultation (45 min — 25,000 FCFA)
-              </option>
-              <option value="emergency">
-                Emergency Visit (15 min — 20,000 FCFA)
-              </option>
-            </select>
-          </label>
+            <div className="type-grid" role="radiogroup" aria-label="Appointment Type">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={appointmentKind === "general"}
+                className={
+                  appointmentKind === "general"
+                    ? "type-tile selected"
+                    : "type-tile"
+                }
+                onClick={() => setAppointmentKind("general")}
+              >
+                <span className="type-tile-head">
+                  <StethoscopeIcon className="icon-sm" />
+                  General
+                </span>
+                <span className="type-tile-meta">30 min · 10,000 FCFA</span>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                aria-checked={appointmentKind === "specialist"}
+                className={
+                  appointmentKind === "specialist"
+                    ? "type-tile selected"
+                    : "type-tile"
+                }
+                onClick={() => setAppointmentKind("specialist")}
+              >
+                <span className="type-tile-head">
+                  <HeartPulseIcon className="icon-sm" />
+                  Specialist
+                </span>
+                <span className="type-tile-meta">45 min · 25,000 FCFA</span>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                aria-checked={appointmentKind === "emergency"}
+                className={
+                  appointmentKind === "emergency"
+                    ? "type-tile selected"
+                    : "type-tile"
+                }
+                onClick={() => setAppointmentKind("emergency")}
+              >
+                <span className="type-tile-head">
+                  <AlertTriangleIcon className="icon-sm" />
+                  Emergency
+                </span>
+                <span className="type-tile-meta">15 min · 20,000 FCFA</span>
+              </button>
+            </div>
+          </div>
 
           {appointmentKind === "specialist" && (
             <label className="field">
@@ -272,20 +382,40 @@ export function BookingScreen({ onChange }: BookingScreenProps) {
               onChange={(e) => setSlot(e.target.value)}
               placeholder="YYYY-MM-DD HH:MM"
             />
+            <div className="chip-row">
+              {SUGGESTED_SLOTS.map((suggested) => (
+                <button
+                  key={suggested}
+                  type="button"
+                  className={
+                    slot === suggested ? "quick-chip active" : "quick-chip"
+                  }
+                  onClick={() => setSlot(suggested)}
+                >
+                  {suggested}
+                </button>
+              ))}
+            </div>
           </label>
 
           <button type="submit" className="btn-primary">
+            <CalendarIcon className="icon-sm" />
             Book Appointment
           </button>
         </form>
 
         {bookingFeedback && (
           <div
+            role="status"
+            aria-live="polite"
             className={
-              bookingFeedback.ok ? "banner banner-success" : "banner banner-error"
+              bookingFeedback.ok
+                ? "banner banner-success"
+                : "banner banner-error"
             }
           >
-            {bookingFeedback.message}
+            {bookingFeedback.ok ? <CheckCircleIcon /> : <XCircleIcon />}
+            <span>{bookingFeedback.message}</span>
           </div>
         )}
       </section>

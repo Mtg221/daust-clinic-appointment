@@ -7,7 +7,7 @@ Each group member owns one sequence diagram corresponding to a use case from the
 ## 1. Book appointment — *owner: Makhemout (Scheduling & Booking)*
 
 **Use case:** [Book appointment](use-cases.md#41-book-appointment-makhemout)
-**Code:** `ClinicService.bookAppointment` in [`src/services/ClinicService.ts`](../src/services/ClinicService.ts) (lines 57–106), called by `handleBookAppointment` in [`src/ui/BookingScreen.tsx`](../src/ui/BookingScreen.tsx) (lines 67–103).
+**Code:** `ClinicService.bookAppointment` in [`src/services/ClinicService.ts`](../src/services/ClinicService.ts) (lines 57–106), called by `handleBookAppointment` in [`src/ui/BookingScreen.tsx`](../src/ui/BookingScreen.tsx) (lines 86–122).
 
 ```mermaid
 sequenceDiagram
@@ -51,7 +51,7 @@ sequenceDiagram
 ## 2. Complete consultation — *owner: Bachir (Consultations & Billing)*
 
 **Use case:** [Complete consultation](use-cases.md#42-complete-consultation-bachir)
-**Code:** `ClinicService.completeConsultation` in [`src/services/ClinicService.ts`](../src/services/ClinicService.ts) (lines 108–133) and `Appointment.complete` in [`src/domain/Appointment.ts`](../src/domain/Appointment.ts) (lines 51–63), called by `handleCompleteConsultation` in [`src/ui/ConsultationScreen.tsx`](../src/ui/ConsultationScreen.tsx) (lines 41–60).
+**Code:** `ClinicService.completeConsultation` in [`src/services/ClinicService.ts`](../src/services/ClinicService.ts) (lines 108–133) and `Appointment.complete` in [`src/domain/Appointment.ts`](../src/domain/Appointment.ts) (lines 51–63), called by `handleCompleteConsultation` in [`src/ui/ConsultationScreen.tsx`](../src/ui/ConsultationScreen.tsx) (lines 55–74).
 
 ```mermaid
 sequenceDiagram
@@ -91,7 +91,7 @@ sequenceDiagram
 ## 3. Search appointments — *owner: Fally (Patient Services)*
 
 **Use case:** [Search appointments](use-cases.md#43-search-appointments-fally)
-**Code:** `ClinicService.searchAppointments` in [`src/services/ClinicService.ts`](../src/services/ClinicService.ts) (lines 153–162), called during render in [`src/ui/PatientScreen.tsx`](../src/ui/PatientScreen.tsx) (line 22).
+**Code:** `ClinicService.searchAppointments` in [`src/services/ClinicService.ts`](../src/services/ClinicService.ts) (lines 153–162), called during render in [`src/ui/PatientScreen.tsx`](../src/ui/PatientScreen.tsx) (line 34).
 
 ```mermaid
 sequenceDiagram

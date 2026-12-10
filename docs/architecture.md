@@ -46,12 +46,12 @@ flowchart TB
 
 Tracing what happens when the receptionist books a `SpecialistConsultation` for patient `P1` with doctor `D2` at `"2026-12-16 09:00"`:
 
-1. **UI (`src/ui/BookingScreen.tsx:67-89`):** The form submit handler `handleBookAppointment` builds an `AppointmentFactory` closure for the selected appointment kind and calls `clinic.bookAppointment("P1", "D2", "2026-12-16 09:00", factory)`. The component performs zero rule checks.
+1. **UI (`src/ui/BookingScreen.tsx:86-108`):** The form submit handler `handleBookAppointment` builds an `AppointmentFactory` closure for the selected appointment kind and calls `clinic.bookAppointment("P1", "D2", "2026-12-16 09:00", factory)`. The component performs zero rule checks.
 2. **Service (`src/services/ClinicService.ts:57-90`):** `ClinicService.bookAppointment` validates that the slot is non-empty, retrieves `patient` (`P1`) and `doctor` (`D2`) via `Repository.findById`, and asks the domain objects to enforce their rules:
    - `patient.canBook()` (`src/domain/Patient.ts:37`) checks **R2** (active appointments `< getMaxActiveAppointments()`) and **R3** (`unpaidBalance === 0`).
    - `doctor.reserveSlot("2026-12-16 09:00")` (`src/domain/Doctor.ts:30`) checks **R1** against `bookedSlots: Set<string>` and reserves the slot atomically.
 3. **Domain (`src/services/ClinicService.ts:98-99`):** If both checks pass, the service creates the `SpecialistConsultation` via the factory closure and calls `patient.addAppointment(appointment)`.
 4. **Storage (`src/services/ClinicService.ts:101-103`):** The service calls `save()` on `doctors`, `patients`, and `appointments`. In the browser app, `LocalStorageRepository.save()` (`src/storage/LocalStorageRepository.ts:44`) updates the in-memory `Map` and serializes the collection to `localStorage`.
-5. **Back to UI (`src/ui/BookingScreen.tsx:91-102`):** `ClinicService` returns `{ ok: true, appointment }` (or `{ ok: false, reason }` if any rule refused). `BookingScreen` displays either `"Booked! Specialist Consultation [A4]..."` via `appointment.describe()` or the refusal banner, and triggers `onChange()` to refresh the screen.
+5. **Back to UI (`src/ui/BookingScreen.tsx:110-121`):** `ClinicService` returns `{ ok: true, appointment }` (or `{ ok: false, reason }` if any rule refused). `BookingScreen` displays either `"Booked! Specialist Consultation [A4]..."` via `appointment.describe()` or the refusal banner, and triggers `onChange()` to refresh the screen.
 
 **Why this layering pays off:** Deleting `src/ui/` leaves every rule (R1–R7) intact and runnable from `src/demo.ts` and Vitest (`npm test`). Swapping `InMemoryRepository<T>` for `LocalStorageRepository<T>` required zero changes in `src/domain/` or `src/services/` — only wiring in `src/app.ts`.
