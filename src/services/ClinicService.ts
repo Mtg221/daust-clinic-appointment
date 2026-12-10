@@ -42,7 +42,12 @@ export class ClinicService {
 
   registerDoctor(doctor: Doctor): boolean {
     const id = doctor.getId().trim();
-    if (id === "" || this.doctors.findById(doctor.getId()) !== undefined) {
+    if (
+      id === "" ||
+      doctor.getName().trim() === "" ||
+      doctor.getSpecialty().trim() === "" ||
+      this.doctors.findById(id) !== undefined
+    ) {
       return false;
     }
     this.doctors.save(doctor);

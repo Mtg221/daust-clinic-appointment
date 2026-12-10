@@ -29,6 +29,6 @@ export class SpecialistConsultation extends Appointment {
   }
 
   describe(): string {
-    return `Specialist Consultation [${this.getId()}] (${this.referralReason}) — ${this.getPatient().getName()} with ${this.getDoctor().getName()} (${this.getSlot()}) [${this.getStatus()}]`;
+    return `Specialist Consultation [${this.getId()}] (${this.referralReason}) — ${this.getPatient().getName()} with ${this.getDoctor().getName()} (${this.getDoctor().getSpecialty()}) (${this.getSlot()}) [${this.getStatus()}]`;
   }
 }

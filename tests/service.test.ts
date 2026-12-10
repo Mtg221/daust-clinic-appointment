@@ -55,12 +55,17 @@ describe("ClinicService", () => {
       expect(service.getDoctors()).toEqual([doctor]);
     });
 
-    it("refuses duplicate doctor IDs and blank IDs", () => {
+    it("refuses duplicate doctor IDs, untrimmed duplicate IDs, and blank ID/name/specialty", () => {
       const { service } = createTestContext();
 
       expect(service.registerDoctor(new Doctor("D1", "Dr. Clone", "Surgery"))).toBe(false);
+      expect(service.registerDoctor(new Doctor(" D1 ", "Dr. Padded", "Surgery"))).toBe(false);
       expect(service.registerDoctor(new Doctor("", "Dr. Blank", "ENT"))).toBe(false);
       expect(service.registerDoctor(new Doctor("   ", "Dr. Spaces", "ENT"))).toBe(false);
+      expect(service.registerDoctor(new Doctor("D9", "", "ENT"))).toBe(false);
+      expect(service.registerDoctor(new Doctor("D9", "   ", "ENT"))).toBe(false);
+      expect(service.registerDoctor(new Doctor("D9", "Dr. NoSpec", ""))).toBe(false);
+      expect(service.registerDoctor(new Doctor("D9", "Dr. NoSpec", "   "))).toBe(false);
       expect(service.getDoctors()).toHaveLength(2);
     });
   });
@@ -213,7 +218,7 @@ describe("ClinicService", () => {
     });
   });
 
-  describe("Use Case 3 — completeConsultation (Rule R4)", () => {
+  describe("Use Case 3 — completeConsultation (Rules R4 & R5)", () => {
     it("completes consultation for Standard & Insured patients and persists appointments and patients", () => {
       const { service, appointments, patients, standardPatient, insuredPatient } =
         createTestContext();
@@ -277,7 +282,7 @@ describe("ClinicService", () => {
     });
   });
 
-  describe("Use Case 4 — payInvoice (Rule R5)", () => {
+  describe("Use Case 4 — payInvoice (Rule R6)", () => {
     it("accepts CashPayment and MobileMoneyPayment, saves patient, and unblocks booking when settled", () => {
       const { service, patients, standardPatient } = createTestContext();
       const b1 = service.bookAppointment(
@@ -372,6 +377,7 @@ describe("ClinicService", () => {
       );
 
       expect(service.searchAppointments("  arrhythmia  ")).toHaveLength(1);
+      expect(service.searchAppointments("cardiology")).toHaveLength(1);
       expect(service.searchAppointments("triage: red")).toHaveLength(1);
       expect(service.searchAppointments("DR. DIOP")).toHaveLength(2);
       expect(service.searchAppointments("")).toHaveLength(3);
@@ -383,7 +389,7 @@ describe("ClinicService", () => {
     });
   });
 
-  describe("Use Case 7 — cancelAppointment (Rule R6)", () => {
+  describe("Use Case 7 — cancelAppointment (Rule R5)", () => {
     it("cancels scheduled appointment, releases doctor slot for re-booking, and saves all 3 repos", () => {
       const { service, doctors, patients, appointments } = createTestContext();
       const booked = service.bookAppointment(

@@ -50,14 +50,14 @@ export abstract class Patient {
   }
 
   chargeBalance(amount: number): void {
-    if (amount <= 0) {
+    if (!Number.isFinite(amount) || amount <= 0) {
       return;
     }
     this.unpaidBalance += amount;
   }
 
   payBalance(amount: number, payment: Payment): string | undefined {
-    if (amount <= 0 || amount > this.unpaidBalance) {
+    if (!Number.isFinite(amount) || amount <= 0 || amount > this.unpaidBalance) {
       return undefined;
     }
     const receipt = payment.pay(amount);

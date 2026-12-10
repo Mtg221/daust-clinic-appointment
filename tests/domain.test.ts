@@ -66,6 +66,18 @@ describe("Payments (R6: CashPayment and MobileMoneyPayment)", () => {
     expect(new MobileMoneyPayment("Orange Money", "   ").pay(5000)).toBeUndefined();
   });
 
+  it("refuses NaN and Infinity in CashPayment and MobileMoneyPayment", () => {
+    const cash = new CashPayment(15000);
+    expect(cash.pay(Number.NaN)).toBeUndefined();
+    expect(cash.pay(Number.POSITIVE_INFINITY)).toBeUndefined();
+    expect(new CashPayment(Number.NaN).pay(5000)).toBeUndefined();
+    expect(new CashPayment(Number.POSITIVE_INFINITY).pay(5000)).toBeUndefined();
+
+    const mobile = new MobileMoneyPayment("Wave", "WV-99");
+    expect(mobile.pay(Number.NaN)).toBeUndefined();
+    expect(mobile.pay(Number.POSITIVE_INFINITY)).toBeUndefined();
+  });
+
   it("dispatches polymorphically through the Payment interface", () => {
     const payments: Payment[] = [
       new CashPayment(10000),
@@ -132,6 +144,8 @@ describe("Patient hierarchy (R2, R3, R6, polymorphic coverage)", () => {
     const patient = new StandardPatient("P3", "Moussa Traore");
     patient.chargeBalance(0);
     patient.chargeBalance(-1000);
+    patient.chargeBalance(Number.NaN);
+    patient.chargeBalance(Number.POSITIVE_INFINITY);
     expect(patient.getUnpaidBalance()).toBe(0);
     expect(patient.canBook()).toBe(true);
 
@@ -142,6 +156,8 @@ describe("Patient hierarchy (R2, R3, R6, polymorphic coverage)", () => {
     // Refuses invalid amounts or insufficient payment without mutating balance
     expect(patient.payBalance(0, new CashPayment(10000))).toBeUndefined();
     expect(patient.payBalance(-500, new CashPayment(10000))).toBeUndefined();
+    expect(patient.payBalance(Number.NaN, new CashPayment(10000))).toBeUndefined();
+    expect(patient.payBalance(Number.POSITIVE_INFINITY, new CashPayment(10000))).toBeUndefined();
     expect(patient.payBalance(12000, new CashPayment(15000))).toBeUndefined();
     expect(patient.payBalance(10000, new CashPayment(5000))).toBeUndefined();
     expect(patient.getUnpaidBalance()).toBe(10000);
@@ -191,7 +207,7 @@ describe("Appointment hierarchy (R5 lifecycle, slot release, polymorphic dispatc
     expect(appt.getStatus()).toBe("SCHEDULED");
     expect(appt.isScheduled()).toBe(true);
     expect(appt.describe()).toBe(
-      "Specialist Consultation [A10] (Chest pain follow-up) — Awa Ndiaye with Dr. Amina (2026-06-15 14:00) [SCHEDULED]",
+      "Specialist Consultation [A10] (Chest pain follow-up) — Awa Ndiaye with Dr. Amina (Cardiology) (2026-06-15 14:00) [SCHEDULED]",
     );
 
     // Blank notes refused
@@ -224,7 +240,7 @@ describe("Appointment hierarchy (R5 lifecycle, slot release, polymorphic dispatc
     expect(appt.getDurationMinutes()).toBe(15);
     expect(appt.getBaseFee()).toBe(20000);
     expect(appt.describe()).toBe(
-      "Emergency Visit [A11] (Triage: HIGH) — Kofi Mensah with Dr. Fatou (2026-06-15 16:00) [SCHEDULED]",
+      "Emergency Visit [A11] (Triage: HIGH) — Kofi Mensah with Dr. Fatou (Emergency) (2026-06-15 16:00) [SCHEDULED]",
     );
 
     expect(appt.cancel()).toBe(true);
@@ -262,9 +278,9 @@ describe("Appointment hierarchy (R5 lifecycle, slot release, polymorphic dispatc
     expect(appointments.map((a) => a.getDurationMinutes())).toEqual([30, 45, 15]);
     expect(appointments.map((a) => a.getBaseFee())).toEqual([10000, 25000, 20000]);
     expect(appointments.map((a) => a.describe())).toEqual([
-      "General Consultation [A1] — Kofi with Dr. Amina (2026-06-15 09:00) [SCHEDULED]",
-      "Specialist Consultation [A2] (Dermatology) — Kofi with Dr. Amina (2026-06-15 10:00) [SCHEDULED]",
-      "Emergency Visit [A3] (Triage: CRITICAL) — Kofi with Dr. Amina (2026-06-15 11:00) [SCHEDULED]",
+      "General Consultation [A1] — Kofi with Dr. Amina (Multi) (2026-06-15 09:00) [SCHEDULED]",
+      "Specialist Consultation [A2] (Dermatology) — Kofi with Dr. Amina (Multi) (2026-06-15 10:00) [SCHEDULED]",
+      "Emergency Visit [A3] (Triage: CRITICAL) — Kofi with Dr. Amina (Multi) (2026-06-15 11:00) [SCHEDULED]",
     ]);
   });
 });

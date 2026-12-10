@@ -95,11 +95,11 @@ console.log(
   }`,
 );
 
-// Use Case 4: Pay Invoices (cash underpayment refusal — R5 + Mobile Money settlement)
+// Use Case 4: Pay Invoices (cash underpayment refusal — R6 + Mobile Money settlement)
 console.log("\n4. Paying invoices:");
 const cashRefused = clinic.payInvoice("P1", 10000, new CashPayment(5000));
 console.log(
-  `  P1 cash underpayment (R5): ${cashRefused.ok ? cashRefused.receipt : `REFUSED — ${cashRefused.reason}`}`,
+  `  P1 cash underpayment (R6): ${cashRefused.ok ? cashRefused.receipt : `REFUSED — ${cashRefused.reason}`}`,
 );
 
 const cashPaid = clinic.payInvoice("P1", 10000, new CashPayment(15000));
@@ -124,7 +124,7 @@ for (const appt of clinic.getAppointmentsOf("P2")) {
   console.log(`  - ${appt.describe()}`);
 }
 
-// Use Case 7: Cancel Appointment -> Releases Slot -> Re-booking Succeeds (R6)
+// Use Case 7: Cancel Appointment -> Releases Slot -> Re-booking Succeeds (R5)
 console.log("\n7. Cancelling A3 and re-booking released slot:");
 const cancelled = clinic.cancelAppointment("A3");
 console.log(`  Cancel A3: ${cancelled.ok ? "CANCELLED (slot released)" : cancelled.reason}`);

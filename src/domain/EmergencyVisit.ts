@@ -29,6 +29,6 @@ export class EmergencyVisit extends Appointment {
   }
 
   describe(): string {
-    return `Emergency Visit [${this.getId()}] (Triage: ${this.triageLevel}) — ${this.getPatient().getName()} with ${this.getDoctor().getName()} (${this.getSlot()}) [${this.getStatus()}]`;
+    return `Emergency Visit [${this.getId()}] (Triage: ${this.triageLevel}) — ${this.getPatient().getName()} with ${this.getDoctor().getName()} (${this.getDoctor().getSpecialty()}) (${this.getSlot()}) [${this.getStatus()}]`;
   }
 }

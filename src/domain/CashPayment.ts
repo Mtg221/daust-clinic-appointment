@@ -8,7 +8,7 @@ export class CashPayment implements Payment {
   }
 
   pay(amount: number): string | undefined {
-    if (amount <= 0 || this.amountGiven < amount) {
+    if (!Number.isFinite(amount) || !Number.isFinite(this.amountGiven) || amount <= 0 || this.amountGiven < amount) {
       return undefined;
     }
     return `Cash: ${amount} FCFA, change ${this.amountGiven - amount} FCFA`;

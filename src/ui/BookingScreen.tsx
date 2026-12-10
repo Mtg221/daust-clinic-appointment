@@ -59,7 +59,7 @@ export function BookingScreen({ onChange }: BookingScreenProps) {
     } else {
       setRegisterFeedback({
         ok: false,
-        message: "Doctor ID already exists or is invalid",
+        message: "Doctor ID, name, and specialty are required, and ID must be unique",
       });
     }
   }

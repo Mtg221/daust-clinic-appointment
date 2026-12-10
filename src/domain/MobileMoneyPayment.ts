@@ -10,7 +10,7 @@ export class MobileMoneyPayment implements Payment {
   }
 
   pay(amount: number): string | undefined {
-    if (amount <= 0 || this.reference.trim() === "" || this.provider.trim() === "") {
+    if (!Number.isFinite(amount) || amount <= 0 || this.provider.trim() === "" || this.reference.trim() === "") {
       return undefined;
     }
     return `${this.provider}: ${amount} FCFA, ref ${this.reference.trim()}`;

@@ -16,6 +16,6 @@ export class GeneralConsultation extends Appointment {
   }
 
   describe(): string {
-    return `General Consultation [${this.getId()}] — ${this.getPatient().getName()} with ${this.getDoctor().getName()} (${this.getSlot()}) [${this.getStatus()}]`;
+    return `General Consultation [${this.getId()}] — ${this.getPatient().getName()} with ${this.getDoctor().getName()} (${this.getDoctor().getSpecialty()}) (${this.getSlot()}) [${this.getStatus()}]`;
   }
 }
