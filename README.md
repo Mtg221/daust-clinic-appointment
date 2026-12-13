@@ -53,6 +53,18 @@ When the app opens for the first time, it automatically seeds sample doctors (`D
 
 ---
 
+## Screenshots
+
+### Scheduling & Booking
+
+![Scheduling & Booking](docs/assets/screenshot-booking.png)
+
+### Patient Services
+
+![Patient Services](docs/assets/screenshot-patient.png)
+
+---
+
 ## Documentation & UML Diagrams
 
 - [Use Cases & Diagrams](docs/use-cases.md) — Team split, 3 UML use-case diagrams (SVG + Mermaid `usecase-beta` source), and 3 Lecture-8 use-case descriptions
