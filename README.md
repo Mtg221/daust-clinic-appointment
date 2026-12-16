@@ -59,6 +59,10 @@ When the app opens for the first time, it automatically seeds sample doctors (`D
 
 ![Scheduling & Booking](docs/assets/screenshot-booking.png)
 
+### Consultations & Billing
+
+![Consultations & Billing](docs/assets/screenshot-consultations.jpg)
+
 ### Patient Services
 
 ![Patient Services](docs/assets/screenshot-patient.png)
